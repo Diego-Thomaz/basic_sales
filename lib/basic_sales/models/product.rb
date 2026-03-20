@@ -3,7 +3,8 @@
 require_relative "product_category"
 
 class Product
-  attr_reader :name, :price, :quantity, :imported, :category
+  attr_reader :name, :quantity, :imported, :category
+  attr_accessor :price
 
   def initialize(name, price, quantity, imported)
     @name     = name
