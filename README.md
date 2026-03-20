@@ -1,31 +1,29 @@
 # BasicSales
 
-TODO: Delete this and the text below, and describe your gem
-
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/basic_sales`. To experiment with that code, run `bin/console` for an interactive prompt.
+Mini-Ruby application to calculate prices with taxes for a collection of inputs with the following format "`<product_quantity> <product_name> at <product_price>`"
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+After checking out the Repo, execute:
 
-Install the gem and add to the application's Gemfile by executing:
+`bundle install`
 
-    $ bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
-
-If bundler is not being used to manage dependencies, install the gem by executing:
-
-    $ gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+This mini application was written in Ruby 3.4.7
 
 ## Usage
 
-TODO: Write usage instructions here
+To run the mini-app you just need to execute in the terminal, in the same directory as the project:
 
-## Development
+`ruby bin/run`
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+To run all tests:
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+`bundle exec rspec`
 
-## Contributing
+## Notes
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/basic_sales.
+To keep things simple, all the inputs are static and present in the `run` file.
+
+I tried to keep files organized, following the SOLID principles but I avoided overengineering it. There is room for improvements here
+like extract the receipt_formatter into a `formatters` folder and isolate it. I could also have used a DDD approach using domain and value
+objects, but I think that would be too much for the sake of this simple task.
