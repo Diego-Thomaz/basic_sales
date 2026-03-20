@@ -33,7 +33,7 @@ class ReceiptFormatter
   end
 
   def product_price(product)
-    format("%.2f", MoneyConverter.convert_to_dollars(product.price))
+    format("%.2f", MoneyConverter.convert_to_dollars(product.total_price))
   end
 
   def receipt_sales_taxes

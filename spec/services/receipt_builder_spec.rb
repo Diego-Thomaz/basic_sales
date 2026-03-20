@@ -17,7 +17,7 @@ RSpec.describe ReceiptBuilder do
       ]
     end
 
-    it "builds a receipt with calculated taxes and total amount" do
+    it "builds a receipt with calculated taxes and total amount", :aggregate_failures do
       expect(receipt.products.size).to eq(4)
       expect(receipt.total_sales_taxes).to eq(9.15)
       expect(receipt.total_amount).to eq(106.62)

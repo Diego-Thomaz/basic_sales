@@ -8,13 +8,22 @@ RSpec.describe ReceiptFormatter do
   subject { described_class.new(receipt).call }
 
   describe "#call" do
+    let(:products) do
+      [
+        Product.new("book", 1249, 2, false),
+        Product.new("music CD", 1499, 1, false),
+        Product.new("box of chocolates", 1000, 1, true),
+        Product.new("bottle of perfume", 4750, 1, true)
+      ]
+    end
+
     let(:receipt) do
       Receipt.new(
         [
-          Product.new("book", 2498, 2, false),
-          Product.new("music CD", 1649, 1, false),
-          Product.new("box of chocolates", 1050, 1, true),
-          Product.new("bottle of perfume", 5415, 1, true)
+          EnrichedProduct.new(products[0], 0),
+          EnrichedProduct.new(products[1], 150),
+          EnrichedProduct.new(products[2], 50),
+          EnrichedProduct.new(products[3], 665)
         ],
         9.15,
         106.62
