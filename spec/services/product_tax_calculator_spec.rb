@@ -18,7 +18,7 @@ RSpec.describe ProductTaxCalculator do
       let(:product) { Product.new("music CD", 1499, 1, false) }
 
       it "calculates the tax correctly" do
-        expect(subject).to eq(1.50)
+        expect(subject).to eq(150)
       end
     end
 
@@ -26,7 +26,7 @@ RSpec.describe ProductTaxCalculator do
       let(:product) { Product.new("imported box of chocolates", 1000, 1, true) }
 
       it "calculates the tax correctly" do
-        expect(subject).to eq(0.50)
+        expect(subject).to eq(50)
       end
     end
 
@@ -34,7 +34,7 @@ RSpec.describe ProductTaxCalculator do
       let(:product) { Product.new("imported bottle of perfume", 4750, 1, true) }
 
       it "calculates the tax correctly" do
-        expect(subject).to eq(7.15)
+        expect(subject).to eq(715)
       end
     end
   end

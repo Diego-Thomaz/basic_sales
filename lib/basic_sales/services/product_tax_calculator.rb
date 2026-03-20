@@ -14,7 +14,7 @@ class ProductTaxCalculator
   def call
     tax_rate   = calculated_tax_rate
     tax_amount = product.price * tax_rate
-    ceil_to_nearest_005(tax_amount)
+    MoneyConverter.convert_to_cents(ceil_to_nearest_005(tax_amount))
   end
 
   private
