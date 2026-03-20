@@ -12,4 +12,12 @@ class Product
     @imported = imported
     @category = ProductCategory.new(name).category
   end
+
+  def standard?
+    category == ProductCategory::STANDARD_CATEGORY
+  end
+
+  def imported?
+    imported
+  end
 end
