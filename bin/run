@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/basic_sales"
+
+INPUT_1 = [
+  "2 book at 12.49",
+  "1 music CD at 14.99",
+  "1 chocolate bar at 0.85"
+].freeze
+
+INPUT_2 = [
+  "1 imported box of chocolates at 10.00",
+  "1 imported bottle of perfume at 47.50"
+].freeze
+
+INPUT_3 = [
+  "1 imported bottle of perfume at 27.99",
+  "1 bottle of perfume at 18.99",
+  "1 packet of headache pills at 9.75",
+  "3 imported boxes of chocolates at 11.25"
+].freeze
+
+ALL_INPUTS = [INPUT_1, INPUT_2, INPUT_3].freeze
+
+ALL_INPUTS.each_with_index do |input, index|
+  puts "Output #{index + 1}:"
+  parsed_inputs = Parser.new(input).parse
+  receipt       = ReceiptBuilder.new(parsed_inputs).build
+
+  puts ReceiptFormatter.new(receipt).call
+  puts "\n"
+end
